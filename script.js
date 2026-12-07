@@ -201,10 +201,11 @@ function openModal(id){
   m.classList.add('active');
   /* modal images carry data-src so nothing in a closed modal is ever requested/decoded */
   m.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
-  m.querySelectorAll('video').forEach(v => {
+  /* only the first video autoplays; any further ones wait for the viewer to press play */
+  m.querySelectorAll('video').forEach((v, i) => {
     v.muted = false;
     v.currentTime = 0;
-    v.play().catch(() => {});
+    if(i === 0) v.play().catch(() => {});
   });
 }
 function closeModal(){
